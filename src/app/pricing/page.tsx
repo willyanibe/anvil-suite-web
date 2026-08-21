@@ -70,7 +70,7 @@ export default function PricingPage() {
               className="mt-2 text-3xl text-[var(--ink)]"
               style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}
             >
-              ₦15,000
+              $19
               <span className="text-base font-normal text-[var(--ink-dim)]"> one-time</span>
             </p>
             <p className="mt-1 text-sm text-[var(--ink-dim)]">Unlimited tokens, all modules</p>

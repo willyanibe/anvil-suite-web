@@ -3,7 +3,7 @@ import { requireAuth } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { initializeFlutterwavePayment } from "@/lib/flutterwave";
 
-const ULTRA_PRICE_NGN = 15000;
+const ULTRA_PRICE_USD = 19;
 
 export async function POST(req: NextRequest) {
   const session = await requireAuth(req);
@@ -25,8 +25,8 @@ export async function POST(req: NextRequest) {
   }
 
   const result = await initializeFlutterwavePayment({
-    amount: ULTRA_PRICE_NGN,
-    currency: "NGN",
+    amount: ULTRA_PRICE_USD,
+    currency: "USD",
     email,
     uid: session.uid,
     redirectUrl: `${appUrl}/dashboard?checkout=success`,
