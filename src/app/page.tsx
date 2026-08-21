@@ -9,6 +9,8 @@ import { useAuth } from "@/lib/authContext";
 import { PipelineDiagram } from "@/components/PipelineDiagram";
 import { ModuleStrip } from "@/components/ModuleStrip";
 import { Reveal } from "@/components/Reveal";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function HomePage() {
   const { user, loading } = useAuth();
@@ -25,25 +27,7 @@ export default function HomePage() {
 
   return (
     <div className="landing min-h-screen">
-      <header className="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
-        <span
-          className="text-sm tracking-tight text-[var(--ink)]"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          Anvil Suite
-        </span>
-        <nav className="flex items-center gap-5 text-sm" style={{ fontFamily: "var(--font-mono)" }}>
-          <Link href="/login" className="text-[var(--ink-dim)] hover:text-[var(--ink)]">
-            Sign in
-          </Link>
-          <Link
-            href="/login"
-            className="rounded border border-[var(--ink)] px-3 py-1.5 text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)]"
-          >
-            Get started
-          </Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <section className="mx-auto max-w-3xl px-6 pb-14 pt-10">
         <p
@@ -146,15 +130,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <footer className="border-t border-[var(--line)]">
-        <div
-          className="mx-auto flex max-w-3xl items-center justify-between px-6 py-8 text-xs text-[var(--ink-dim)]"
-          style={{ fontFamily: "var(--font-mono)" }}
-        >
-          <span>Anvil Interactive Solutions</span>
-          <span>Built for Blender</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
