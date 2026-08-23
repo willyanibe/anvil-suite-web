@@ -1,13 +1,17 @@
 import Link from "next/link";
+import { AnvilMark } from "./AnvilMark";
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-[var(--line)]">
       <div
-        className="mx-auto flex max-w-3xl flex-col items-start justify-between gap-4 px-6 py-8 text-xs text-[var(--ink-dim)] sm:flex-row sm:items-center"
+        className="mx-auto flex max-w-4xl flex-col items-start justify-between gap-4 px-6 py-8 text-xs text-[var(--ink-dim)] sm:flex-row sm:items-center"
         style={{ fontFamily: "var(--font-mono)" }}
       >
-        <span>Anvil Interactive Solutions</span>
+        <span className="flex items-center gap-2">
+          <AnvilMark className="h-3.5 w-3.5" />
+          Anvil Interactive Solutions
+        </span>
         <nav className="flex flex-wrap items-center gap-4">
           <Link href="/pricing" className="hover:text-[var(--ink)]">
             Pricing

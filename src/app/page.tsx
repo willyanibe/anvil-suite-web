@@ -12,6 +12,7 @@ import { Reveal } from "@/components/Reveal";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AddonPanelMockup } from "@/components/AddonPanelMockup";
+import { HowItWorks } from "@/components/HowItWorks";
 
 export default function HomePage() {
   const { user, loading } = useAuth();
@@ -75,15 +76,27 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-4xl px-6 py-14">
+        <p
+          className="mb-6 text-xs uppercase tracking-[0.18em] text-[var(--ink-dim)]"
+          style={{ fontFamily: "var(--font-mono)" }}
+        >
+          How it works
+        </p>
+        <Reveal>
+          <HowItWorks />
+        </Reveal>
+      </section>
+
       <section className="border-y border-[var(--line)] bg-[var(--paper-raised)]">
-        <div className="mx-auto max-w-3xl px-6 py-12">
+        <div className="mx-auto max-w-4xl px-6 py-12">
           <Reveal>
             <PipelineDiagram />
           </Reveal>
         </div>
       </section>
 
-      <section id="modules" className="mx-auto max-w-3xl px-6 py-16">
+      <section id="modules" className="mx-auto max-w-4xl px-6 py-16">
         <p
           className="mb-2 text-xs uppercase tracking-[0.18em] text-[var(--ink-dim)]"
           style={{ fontFamily: "var(--font-mono)" }}
@@ -95,9 +108,10 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 py-16">
-        <Reveal>
-          <div className="grid gap-10 border-t border-[var(--line)] pt-12 md:grid-cols-3">
+      <section className="border-t border-[var(--line)] bg-[var(--paper-raised)]">
+        <div className="mx-auto max-w-4xl px-6 py-16">
+          <Reveal>
+            <div className="grid gap-10 md:grid-cols-3">
           <div>
             <p
               className="text-xs uppercase tracking-[0.18em] text-[var(--ink)]"
@@ -134,8 +148,9 @@ export default function HomePage() {
               connection doesn't kill a render.
             </p>
           </div>
-          </div>
-        </Reveal>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <SiteFooter />

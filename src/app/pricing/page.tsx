@@ -1,6 +1,35 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Faq } from "@/components/Faq";
+
+const FAQ_ITEMS = [
+  {
+    question: "Can I switch from Free to Ultra later?",
+    answer:
+      "Yes. Buy Ultra any time from your dashboard and it applies to your existing account immediately \u2014 no need to create a new one.",
+  },
+  {
+    question: "What happens if I go offline?",
+    answer:
+      "Your license stays valid for 7 days (individual seats) or 30 days (studio seats) after your last successful check-in, so a bad connection or an unplugged laptop doesn't interrupt a render.",
+  },
+  {
+    question: "What counts as a seat?",
+    answer:
+      "One seat is one activated machine. Individual licenses include 1 seat; studio licenses include up to 5, and you can deactivate a seat from your dashboard to free it up for a new machine.",
+  },
+  {
+    question: "Do refunds exist?",
+    answer:
+      "Reach out within 14 days of purchase if Anvil Suite isn't working for you and we'll sort it out \u2014 see the Terms page for the full policy.",
+  },
+  {
+    question: "I bought through Superhive or Gumroad \u2014 do I still need an account here?",
+    answer:
+      "Yes, create a free account and paste your receipt's license key under \u201cLink a purchase\u201d on your dashboard. That's what lets you activate the addon and manage seats.",
+  },
+];
 
 const FEATURES: { label: string; free: string; ultra: string }[] = [
   { label: "Modules included", free: "All 6", ultra: "All 6" },
@@ -15,7 +44,7 @@ export default function PricingPage() {
     <div className="landing min-h-screen">
       <SiteHeader />
 
-      <section className="mx-auto max-w-3xl px-6 pb-10 pt-10">
+      <section className="mx-auto max-w-4xl px-6 pb-10 pt-10">
         <p
           className="mb-4 text-xs uppercase tracking-[0.18em] text-[var(--ink-dim)]"
           style={{ fontFamily: "var(--font-mono)" }}
@@ -34,7 +63,7 @@ export default function PricingPage() {
         </p>
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 pb-16">
+      <section className="mx-auto max-w-4xl px-6 pb-16">
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="rounded border border-[var(--line)] p-7">
             <p
@@ -85,7 +114,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 pb-16">
+      <section className="mx-auto max-w-4xl px-6 pb-16">
         <div className="border-t border-[var(--line)]">
           {FEATURES.map((row) => (
             <div
@@ -97,6 +126,18 @@ export default function PricingPage() {
               <span className="font-mono text-[var(--ink)]">{row.ultra}</span>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="border-t border-[var(--line)] bg-[var(--paper-raised)]">
+        <div className="mx-auto max-w-4xl px-6 py-16">
+          <p
+            className="mb-2 text-xs uppercase tracking-[0.18em] text-[var(--ink-dim)]"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            FAQ
+          </p>
+          <Faq items={FAQ_ITEMS} />
         </div>
       </section>
 
