@@ -23,6 +23,8 @@ body {
   --paper-raised: #ffffff;
   --line: #e4e3dd;
   --accent: #1f6f5c;
+  --accent-glow: #5fcbb0;
+  --warm: #e8a33d;
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;

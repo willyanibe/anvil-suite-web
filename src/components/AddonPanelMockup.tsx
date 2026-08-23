@@ -10,7 +10,7 @@ const MODULE_ROWS = [
 export function AddonPanelMockup() {
   return (
     <div
-      className="w-full max-w-[280px] rounded border border-[var(--line)] bg-[#232320] p-4 text-[#e9e9e5] shadow-sm"
+      className="w-full max-w-[300px] rounded-lg border border-white/10 bg-[#1c1c19] p-5 text-[#e9e9e5] shadow-2xl"
       style={{ fontFamily: "var(--font-mono)" }}
       aria-hidden="true"
     >

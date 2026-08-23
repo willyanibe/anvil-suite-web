@@ -52,8 +52,8 @@ export default function PricingPage() {
           Pricing
         </p>
         <h1
-          className="max-w-lg text-[2.2rem] leading-[1.1] text-[var(--ink)]"
-          style={{ fontFamily: "var(--font-display)", fontWeight: 500, letterSpacing: "-0.01em" }}
+          className="max-w-lg text-[2.6rem] leading-[1.05] text-[var(--ink)]"
+          style={{ fontFamily: "var(--font-display)", fontWeight: 600, letterSpacing: "-0.02em" }}
         >
           One license. Every module.
         </h1>
@@ -88,25 +88,33 @@ export default function PricingPage() {
             </Link>
           </div>
 
-          <div className="rounded border border-[var(--accent)] p-7">
+          <div
+            className="relative overflow-hidden rounded-lg p-7"
+            style={{ background: "#14140f" }}
+          >
+            <div
+              className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full opacity-25 blur-3xl"
+              style={{ background: "var(--accent-glow)" }}
+              aria-hidden="true"
+            />
             <p
-              className="text-xs uppercase tracking-[0.18em] text-[var(--accent)]"
-              style={{ fontFamily: "var(--font-mono)" }}
+              className="relative text-xs uppercase tracking-[0.18em]"
+              style={{ fontFamily: "var(--font-mono)", color: "var(--accent-glow)" }}
             >
               Ultra
             </p>
             <p
-              className="mt-2 text-3xl text-[var(--ink)]"
+              className="relative mt-2 text-3xl text-[#f5f5f0]"
               style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}
             >
               $19
-              <span className="text-base font-normal text-[var(--ink-dim)]"> one-time</span>
+              <span className="text-base font-normal text-white/50"> one-time</span>
             </p>
-            <p className="mt-1 text-sm text-[var(--ink-dim)]">Unlimited tokens, all modules</p>
+            <p className="relative mt-1 text-sm text-white/50">Unlimited tokens, all modules</p>
             <Link
               href="/login"
-              className="mt-6 inline-block rounded px-4 py-2.5 text-sm text-[var(--paper)]"
-              style={{ background: "var(--accent)", fontFamily: "var(--font-mono)" }}
+              className="relative mt-6 inline-block rounded px-4 py-2.5 text-sm"
+              style={{ background: "var(--accent-glow)", color: "#0c231d", fontFamily: "var(--font-mono)" }}
             >
               Buy Ultra
             </Link>
