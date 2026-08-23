@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireAuth } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { signEntitlement } from "@/lib/signing";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
@@ -9,45 +8,41 @@ const FREE_TOKEN_ALLOWANCE = 15;
 const TOKEN_PERIOD_SECONDS = 30 * 24 * 60 * 60;
 
 export async function POST(req: NextRequest) {
-  const session = await requireAuth(req);
-  if (!session) {
-    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  }
-
-  const allowed = await checkRateLimit(`refresh:${session.uid}`);
-  if (!allowed) {
-    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
-  }
-
   const body = await req.json().catch(() => ({}));
-  const { seatId, reportedTokenBalance } = body as {
+  const { licenseKey, seatId, reportedTokenBalance } = body as {
+    licenseKey?: string;
     seatId?: string;
     reportedTokenBalance?: number;
   };
 
-  if (!seatId) {
+  if (!licenseKey || !seatId) {
     return NextResponse.json({ error: "missing_fields" }, { status: 400 });
   }
 
+  const allowed = await checkRateLimit(`refresh:${licenseKey}`);
+  if (!allowed) {
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  }
+
   const supabase = getSupabaseAdmin();
+
+  const { data: license } = await supabase
+    .from("licenses")
+    .select("*")
+    .eq("license_key", licenseKey)
+    .maybeSingle();
+
+  if (!license) {
+    return NextResponse.json({ error: "license_not_found" }, { status: 404 });
+  }
 
   const { data: seat } = await supabase.from("seats").select("*").eq("id", seatId).maybeSingle();
 
   if (!seat) {
     return NextResponse.json({ error: "seat_not_found" }, { status: 404 });
   }
-  if (seat.owner_uid !== session.uid || !seat.active) {
+  if (seat.license_id !== license.id || !seat.active) {
     return NextResponse.json({ error: "seat_not_owned" }, { status: 403 });
-  }
-
-  const { data: license } = await supabase
-    .from("licenses")
-    .select("*")
-    .eq("id", seat.license_id)
-    .maybeSingle();
-
-  if (!license) {
-    return NextResponse.json({ error: "license_not_found" }, { status: 404 });
   }
 
   const now = Date.now() / 1000;

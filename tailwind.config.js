@@ -10,6 +10,7 @@ module.exports = {
         "paper-raised": "#ffffff",
         line: "#e4e3dd",
         accent: "#1f6f5c",
+        "accent-glow": "#5fcbb0",
         warn: "#b8541a",
         danger: "#c92a2a",
       },

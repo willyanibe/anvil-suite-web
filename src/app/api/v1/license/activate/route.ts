@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireAuth } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { signEntitlement } from "@/lib/signing";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
@@ -8,16 +7,6 @@ import { EntitlementPayload } from "@/lib/types";
 const FREE_TOKEN_ALLOWANCE = 15;
 
 export async function POST(req: NextRequest) {
-  const session = await requireAuth(req);
-  if (!session) {
-    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  }
-
-  const allowed = await checkRateLimit(`activate:${session.uid}`);
-  if (!allowed) {
-    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
-  }
-
   const body = await req.json().catch(() => ({}));
   const { licenseKey, machineFingerprint } = body as {
     licenseKey?: string;
@@ -28,13 +17,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "missing_fields" }, { status: 400 });
   }
 
+  const allowed = await checkRateLimit(`activate:${licenseKey}`);
+  if (!allowed) {
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  }
+
   const supabase = getSupabaseAdmin();
 
   const { data: license, error: licenseError } = await supabase
     .from("licenses")
     .select("*")
     .eq("license_key", licenseKey)
-    .eq("owner_uid", session.uid)
     .maybeSingle();
 
   if (licenseError || !license) {
@@ -71,7 +64,7 @@ export async function POST(req: NextRequest) {
     const { data: newSeat, error: seatError } = await supabase
       .from("seats")
       .insert({
-        owner_uid: session.uid,
+        owner_uid: license.owner_uid,
         license_id: license.id,
         machine_fingerprint: machineFingerprint,
         active: true,

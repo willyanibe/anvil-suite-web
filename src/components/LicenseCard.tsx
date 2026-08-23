@@ -55,22 +55,36 @@ export function LicenseCard({
       : 100;
 
   return (
-    <div className="rounded border border-line bg-paper-raised p-6">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-dim">
+    <div className="overflow-hidden rounded border border-line bg-paper-raised">
+      {license.tier === "ultra" && (
+        <div className="relative overflow-hidden bg-[#14140f] px-6 py-4">
+          <div
+            className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent-glow opacity-20 blur-2xl"
+            aria-hidden="true"
+          />
+          <p className="relative font-mono text-xs uppercase tracking-[0.14em] text-accent-glow">
             {license.seat_type} seat
           </p>
-          <h2 className="mt-1 font-display text-xl font-medium text-ink capitalize">
-            {license.tier} tier
-          </h2>
+          <div className="relative mt-1 flex items-center justify-between">
+            <h2 className="font-display text-xl font-medium text-[#f5f5f0]">Ultra tier</h2>
+            <span className="rounded-full bg-accent-glow/15 px-2.5 py-1 font-mono text-xs text-accent-glow">
+              Unlimited tokens
+            </span>
+          </div>
         </div>
-        {license.tier === "ultra" && (
-          <span className="rounded-full border border-accent/30 bg-accent/[0.06] px-2.5 py-1 font-mono text-xs text-accent">
-            Unlimited tokens
-          </span>
+      )}
+
+      <div className="p-6">
+        {license.tier === "free" && (
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-dim">
+                {license.seat_type} seat
+              </p>
+              <h2 className="mt-1 font-display text-xl font-medium text-ink">Free tier</h2>
+            </div>
+          </div>
         )}
-      </div>
 
       <div className="mt-5 flex items-center justify-between gap-3 rounded border border-line bg-paper px-4 py-3">
         <div className="min-w-0">
@@ -163,6 +177,7 @@ export function LicenseCard({
             </li>
           )}
         </ul>
+      </div>
       </div>
     </div>
   );
